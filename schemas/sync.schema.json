@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/abookify/abook-format/schemas/sync.schema.json",
+  "title": "Abook sync file",
+  "description": "Word- or paragraph-level timing data for a single chapter",
+  "type": "object",
+  "required": ["format", "version"],
+  "oneOf": [
+    {
+      "properties": {
+        "format": { "const": "word_timestamps" },
+        "version": { "type": "integer", "minimum": 1 },
+        "words": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              { "type": "number", "minimum": 0, "description": "start seconds" },
+              { "type": "number", "minimum": 0, "description": "end seconds" },
+              { "type": "string", "description": "the word" }
+            ],
+            "minItems": 3,
+            "maxItems": 3
+          }
+        }
+      },
+      "required": ["format", "version", "words"]
+    },
+    {
+      "properties": {
+        "format": { "const": "paragraph_timestamps" },
+        "version": { "type": "integer", "minimum": 1 },
+        "paragraphs": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              { "type": "number", "minimum": 0, "description": "start seconds" },
+              { "type": "number", "minimum": 0, "description": "end seconds" },
+              { "type": "integer", "minimum": 0, "description": "first word index" },
+              { "type": "integer", "minimum": 0, "description": "last word index" }
+            ],
+            "minItems": 4,
+            "maxItems": 4
+          }
+        }
+      },
+      "required": ["format", "version", "paragraphs"]
+    }
+  ]
+}

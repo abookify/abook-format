@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/abookify/abook-format/schemas/manifest.schema.json",
+  "title": "Abook manifest",
+  "description": "Entry point manifest for an .abook container",
+  "type": "object",
+  "required": ["format", "version", "title", "chapters"],
+  "properties": {
+    "format": {
+      "type": "string",
+      "const": "abook"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "title": { "type": "string" },
+    "author": { "type": "string" },
+    "language": {
+      "type": "string",
+      "description": "BCP 47 language tag (e.g. 'en', 'en-US')"
+    },
+    "description": { "type": "string" },
+    "created": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp"
+    },
+    "generator": {
+      "type": "string",
+      "description": "Tool name + version that produced this file"
+    },
+    "chapters": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/chapter" }
+    },
+    "tts_voice": { "type": "string" },
+    "stt_model": { "type": "string" },
+    "source": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "chapter": {
+      "type": "object",
+      "required": ["index"],
+      "properties": {
+        "index": { "type": "integer", "minimum": 0 },
+        "title": { "type": "string" },
+        "text": {
+          "type": "string",
+          "description": "Relative path inside the archive, e.g. 'text/chapter-001.html'"
+        },
+        "audio": {
+          "type": "string",
+          "description": "Relative path inside the archive, e.g. 'audio/chapter-001.mp3'"
+        },
+        "sync": {
+          "type": "string",
+          "description": "Relative path inside the archive, e.g. 'sync/chapter-001.json'"
+        },
+        "duration_secs": {
+          "type": "number",
+          "minimum": 0
+        },
+        "word_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}
