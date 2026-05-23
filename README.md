@@ -2,11 +2,11 @@
 
 An open container format for audiobooks bundled with their ebook counterparts and word-level synchronization data.
 
-- 📖 **Spec**: [SPEC.md](SPEC.md)
-- 🧪 **Schemas**: [schemas/](schemas/) — JSON Schemas for the manifest and sync files
-- 📦 **MIME type**: `application/vnd.abook+zip` (registration with IANA planned)
-- 🏷️ **Latest version**: v0.1 (draft — incoming proposals welcome)
-- ⚖️ **License**: [CC BY-SA 4.0](LICENSE) for the spec text
+- **Spec**: [SPEC.md](SPEC.md)
+- **Schemas**: [schemas/](schemas/) — JSON Schemas for the manifest and sync files
+- **MIME type**: `application/vnd.abook+zip` (registration with IANA planned)
+- **Latest version**: v0.1 (draft — incoming proposals welcome)
+- **License**: [CC BY-SA 4.0](LICENSE) for the spec text
 
 ## What problem does this solve?
 
